@@ -1,0 +1,882 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Vợt Yonex</title>
+
+<link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css">
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+<script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/js/bootstrap.min.js"></script>
+<style>
+body {
+	background:radial-gradient(circle at top left, #bbf7d0 0%, transparent 40%),radial-gradient(circle at bottom right, #86efac 0%, transparent 40%),#ffffff;
+	color:#374151; font-family: Arrial;}
+
+/* MENU */
+.mega-menu {
+  position: absolute;
+  width: 50vw;  /*độ rộng*/
+  left: 0;
+  background: white;
+	border-top: 3px solid #22c55e;
+  padding: 20px;
+  display: none;
+  z-index: 1000;
+	overflow: hidden;
+}
+	.mega-menu a {
+  display: block;
+		color: white;
+		margin-bottom: 5px;
+		text-align: left;
+  padding: 5px 0;
+  white-space: normal;   /* cho phép xuống dòng */
+}
+
+.mega-menu .col-sm-3 {
+  border-right: 1px solid #333;
+	padding: 10px;
+	float: left;
+}
+
+.mega-menu .col-sm-3:last-child 
+	{
+  border-right: none;
+}
+.mega-menu h4 {
+	margin-bottom: 10px;
+  	display: block;
+  	width: 100%;
+ 	margin-bottom: 10px;
+	color: #16a34a;
+}		
+
+.mega-menu a {
+  display: block;
+  margin-bottom: 5px;
+	text-align: left;
+	color: #374151;
+}
+
+.row {
+  margin-left: 0;
+  margin-right: 0;
+}
+	.mega-menu .row {
+		margin: 0 !important;
+  display: flex;
+}
+	.mega-menu h4 {color: orange;}
+.mega-menu a {
+	color:white; 
+	display:block; 
+	margin-bottom:5px;}
+.mega-menu a:hover {
+	color:#22c55e;}
+	/*NAV*/
+	.navbar{
+		background: linear-gradient(to right, #22c55e,#4ade80);
+	}
+	.navbar-brand 
+	{
+  height: 50px;          
+  padding: 5px 15px; 
+		color: white !important;
+		font-weight: bold;
+}
+	.navbar-nav li a {
+		color: white !important;
+		padding: 20px 30px;
+		font-size: 15px;
+	}
+	.navbar-nav li a:hover{
+		background: #16a34a !important;
+		border-radius:  20px;
+		
+	}
+	.navbar-nav li{
+		margin-right: 5px;
+	}
+	.navbar{
+		background: #111827;
+		border: none;
+	}
+	
+	
+.dropdown:hover .mega-menu {display:block;}
+
+
+
+/* PRODUCT */
+.product {
+  background:white;
+  padding:15px;
+  text-align:center;
+  margin-bottom:20px;
+  cursor:pointer;
+  border-radius:12px;
+  transition:0.3s;
+	border: 1px solid #e5e7eb;
+}
+.product:hover {
+  transform: translateY(-5px);
+	box-shadow:  0 5px 15px rgba(34,197,94,0.3);
+}
+	.product h4{
+		color: #16a34a;
+	}
+	.product p{
+		color:#22c55e;
+	}
+
+.product img {
+  width:100%;
+  height:200px;
+  object-fit:cover;
+  border-radius:8px;
+}
+	/*BUTTON*/
+	.btn-danger{
+		background: #22c55e;
+		border: none;
+	}
+
+/* FIX MODAL */
+.modal-content {
+  background: white,
+	  color:#374151;
+}
+	/*chống tràn chữ*/
+	#info {
+		word-wrap: break-word;
+		overflow-wrap: break-word;
+	}
+	/*MODAL cuộn*/
+	.modal-body{
+		max-height: 400px;
+		overflow-y: auto;
+	}
+	#img {
+		width: 100%;
+		height:250px;
+		object-fit: cover;
+	}
+	.footer {
+  background: linear-gradient(to right, #064e3b, #022c22);
+  color: white;
+  padding: 40px 0;
+  margin-top: 50px;
+  border-top: 3px solid #22c55e;
+}
+
+/* tiêu đề */
+.footer h4 {
+  color: #4ade80;
+  font-weight: bold;
+  margin-bottom: 15px;
+}
+
+/* nội dung */
+.footer p {
+  color: #d1fae5;
+  margin: 6px 0;
+  transition: 0.3s;
+}
+
+/* hover nổi */
+.footer p:hover {
+  color: #22c55e;
+  transform: translateX(5px);
+  cursor: pointer;
+}
+
+/* đường line */
+.footer hr {
+  border-color: #065f46;
+  margin: 20px 0;
+}
+
+/* dòng cuối */
+.footer .text-center {
+  color: #86efac;
+  font-size: 13px;
+}
+	
+#user-area a{
+  color:white !important;
+  margin-left:10px;
+}
+
+#user-area b{
+  color:#22c55e;
+}
+
+</style>
+
+	
+	<!-- hiển thị thông tin sản phầm -->
+	
+	<script>
+	function showDetail(name, price, img, infoArray){
+  document.getElementById("name").innerHTML = name;
+  document.getElementById("price").innerHTML = price;
+  document.getElementById("img").src = img;
+
+  let html = "<ul>";
+
+  if(infoArray){
+    infoArray.forEach(function(i){
+      html += "<li>" + i + "</li>";
+    });
+  }
+html +="</ul>";
+  document.getElementById("info").innerHTML = html;
+
+  $("#myModal").modal("show");
+}
+	</script>
+	<!-- THÊM VÀO GIỎ HÀNG -->
+	
+	<script>
+function addToCart(name, price, img){
+  let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+  let index = cart.findIndex(item => item.name === name);
+
+  if(index !== -1){
+    cart[index].qty += 1;
+  } else {
+    cart.push({
+      name: name,
+      price: Number(price),
+      img: img,
+      qty: 1
+    });
+  }
+
+  localStorage.setItem("cart", JSON.stringify(cart));
+  renderCart();
+}
+</script>
+	<!-- HIỂN THỊ GIỎ HÀNG -->
+	<script>
+function renderCart(){
+  let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+  let html = "";
+  let total = 0;
+
+  if(cart.length === 0){
+    html = "Chưa có sản phẩm";
+  } else {
+    cart.forEach(function(item, index){
+      let itemTotal = item.price * item.qty;
+      total += itemTotal;
+
+      html += `
+      <div style="display:flex; margin-bottom:10px; border-bottom:1px solid #eee; padding-bottom:5px;">
+        
+        <img src="${item.img}" style="width:50px; height:50px; object-fit:cover; border-radius:5px; margin-right:10px;">
+
+        <div style="flex:1;">
+          <b>${item.name}</b><br>
+          ${item.price.toLocaleString()}đ x ${item.qty}
+          <br><b>${itemTotal.toLocaleString()}đ</b>
+
+          <br>
+          <button onclick="changeQty(${index}, -1)">-</button>
+          <button onclick="changeQty(${index}, 1)">+</button>
+          <button onclick="removeItem(${index})">X</button>
+        </div>
+
+      </div>
+      `;
+    });
+
+    html += `<hr><b>Tổng: ${total.toLocaleString()}đ</b>`;
+  }
+
+  document.getElementById("cart-items").innerHTML = html;
+  document.getElementById("cart-count").innerText = cart.length;
+}
+</script>
+	
+	<!-- TĂNG GIẢM, XOÁ SẢN PHẨM -->
+	<script>
+function changeQty(index, change){
+  let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+  cart[index].qty += change;
+
+  if(cart[index].qty <= 0){
+    cart.splice(index,1);
+  }
+
+  localStorage.setItem("cart", JSON.stringify(cart));
+  renderCart();
+}
+
+function removeItem(index){
+  let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+  cart.splice(index,1);
+
+  localStorage.setItem("cart", JSON.stringify(cart));
+  renderCart();
+}
+</script>
+	<script>
+renderCart();
+</script>
+	
+	
+	<script>
+function searchProduct(){
+  let keyword = document.getElementById("search").value.toLowerCase();
+  let products = document.getElementsByClassName("product-item");
+
+  for(let i = 0; i < products.length; i++){
+    let name = products[i].innerText.toLowerCase();
+
+    if(name.includes(keyword)){
+      products[i].style.display = "block";
+    } else {
+      products[i].style.display = "none";
+    }
+  }
+}
+</script>
+</head>
+
+<body>
+	<!-- MENU -->
+<nav class="navbar navbar-inverse">
+  <div class="container-fluid">
+
+    <!-- LOGO -->
+    <div class="navbar-header">
+      <a class="navbar-brand" href="html/index.html">
+        <img src="image/logo.png" style="height:40px;">
+      </a>
+    </div>
+
+    <!-- MENU -->
+    <ul class="nav navbar-nav">
+      <li class="active"><a href="index.html">Trang chủ</a></li>
+
+      <li class="dropdown">
+        <a href="#">Sản phẩm</a>
+        <div class="mega-menu">
+          <div class="row">
+            <div class="col-sm-3">
+              <h4>Vợt</h4>
+              <a href="Vot-Yonex.html">Yonex</a>
+              <a href="Vot-Lining.html">Lining</a>
+              <a href="Vot-Victor.html">Victor</a>
+            </div>
+
+            <div class="col-sm-3">
+              <h4>Giày</h4>
+              <a href="Vot-Yonex.html">Yonex</a>
+              <a href="giay-lining.html">Lining</a>
+            </div>
+
+            <div class="col-sm-3">
+              <h4>Quần áo</h4>
+              <a href="ao.html">Áo</a>
+              <a href="quan.html">Quần</a>
+            </div>
+
+            <div class="col-sm-3">
+              <h4>Phụ kiện</h4>
+              <a href="cuoc.html">Cước</a>
+              <a href="quacau.html">Quả cầu</a>
+				<a href="vo.html">Vớ</a>
+				
+            </div>
+          </div>
+        </div>
+      </li>
+
+      <li><a href="Gioithieu.html">Giới thiệu</a></li>
+      <li><a href="Lienhe.html">Liên hệ</a></li>
+    </ul>
+
+    <!-- TÌM KIẾM -->
+	  
+    <form class="navbar-form navbar-left">
+      <div class="form-group">
+        <input type="text" id="search" class="form-control" placeholder="🔍 Tìm sản phẩm..." onKeyup="searchProduct
+()">
+		  <div id="suggest-box"></div>
+      </div>
+      <button type="button " class="btn btn-success" onclick="searchProduct()">Tìm</button>
+    </form>
+
+    <!-- LOGIN -->
+    <ul class="nav navbar-nav navbar-right">
+		<li class="dropdown">
+  <a href="#" class="dropdown-toggle" data-toggle="dropdown">
+    🛒 Giỏ hàng (<span id="cart-count">0</span>)
+  </a>
+
+  <ul class="dropdown-menu" style="width:300px; padding:10px;">
+    <li id="cart-items">Chưa có sản phẩm</li>
+  </ul>
+</li>
+      <li><a href="Dangky.html"><span class="glyphicon glyphicon-user"></span> Đăng ký</a></li>
+      <li><a href="Dangnhap.html"><span class="glyphicon glyphicon-log-in"></span> Đăng nhập</a></li>
+		<li id="user-area"></li>
+    </ul>
+
+  </div>
+</nav>
+
+<div class="container">
+  <h2>Áo</h2>
+  
+  <div class="row">
+<!-- SP 1 -->
+    <div class="col-sm-4 product-item">
+<div class="product" onclick="showDetail('Yonex TRM2917 - White',130000,'image/quan-ao/Yn TRM2917 - White.jpg',
+							  [
+							   'Giới thiệu: Thiết kế tối giản, tinh tế, phù hợp mọi đối tượng.',
+'Công dụng: Nhẹ, co giãn tốt, hỗ trợ di chuyển nhanh',
+
+
+		])">
+	
+<img src="image/quan-ao/Yn TRM2917 - White.jpg">
+<h4>Yonex TRM2917 - White</h4>
+<p>130.000đ</p>
+	<button class="btn btn-success"
+onclick="addToCart(
+'Yonex TRM2917 - White',
+130000,
+'image/quan-ao/Yn TRM2917 - White.jpg'
+)">
+🛒 Thêm vào giỏ
+</button>
+
+</div>
+</div>
+<!-- SP 2 -->
+    <div class="col-sm-4 product-item">
+<div class="product" onclick="showDetail('Yonex TRM2997-Butterfy',160000,'image/quan-ao/Yn TRM2997-Butterfy.jpg',[
+							   'Giới thiệu: Thiết kế nổi bật với họa tiết Butterfly trẻ trung, form thể thao hiện đại.',
+'Công dụng: Thoáng khí, thấm hút mồ hôi nhanh, hỗ trợ vận động linh hoạt',
+
+
+		])">
+	
+<img src="image/quan-ao/Yn TRM2997-Butterfy.jpg">
+<h4>Yonex TRM2997-Butterfy</h4>
+<p>160.000đ</p>
+	<button class="btn btn-success"
+onclick="addToCart(
+'Yonex TRM2997-Butterfy',
+160000,
+'image/quan-ao/Yn TRM2997-Butterfy.jpg'
+)">
+🛒 Thêm vào giỏ
+</button>
+
+</div>
+</div>
+	  
+	  	  <!-- SP 3 -->
+	  <div class="col-sm-4 product-item">
+<div class="product" onclick="showDetail('Yonex TRM 3066-Georgia peach',180000,'image/quan-ao/Yn TRM 3066-Georgia peach.png',[
+							   'Giới thiệu: Màu sắc tươi sáng, phong cách năng động, phù hợp nhiều độ tuổi.',
+		])">
+	
+<img src="image/quan-ao/Yn TRM 3066-Georgia peach.png">
+<h4>Yonex TRM 3066-Georgia peach</h4>
+<p>180.000đ</p>
+	<button class="btn btn-success"
+onclick="addToCart(
+'Yonex TRM 3066-Georgia peach',
+180000,
+'image/quan-ao/Yn TRM 3066-Georgia peach.png'
+)">
+🛒 Thêm vào giỏ
+</button>
+
+</div>
+</div>
+	  
+	  	  <!-- SP 4 -->
+	  <div class="col-sm-4 product-item">
+<div class="product" onclick="showDetail('Yonex TRM 2919 - White',220000,'image/quan-ao/Yn TRM 2919 - White.png',[
+							   'Giới thiệu: Màu trắng basic, form chuẩn thể thao, dễ mặc.',
+'Công dụng: Thấm hút mồ hôi, thoáng mát, phù hợp thi đấu.',
+
+		])">
+	
+<img src="image/quan-ao/Yn TRM 2919 - White.png">
+<h4>Yonex TRM 2919 - White</h4>
+<p>220.000đ</p>
+	<button class="btn btn-success"
+onclick="addToCart(
+'Yonex TRM 2919 - White',
+220000,
+'image/quan-ao/Yn TRM 2919 - White.png'
+)">
+🛒 Thêm vào giỏ
+</button>
+
+</div>
+</div>
+	  
+	  
+	  <!-- SP 5 -->
+	  <div class="col-sm-4 product-item">
+<div class="product" onclick="showDetail('Yonex TRL 2771- Peach Fuzz',130000,'image/quan-ao/Yn TRL 2771- Peach Fuzz.jpg',[
+							   'Giới thiệu: Thiết kế nhẹ nhàng, màu sắc trendy, dễ phối đồ.',
+'Công dụng: Tản nhiệt tốt, tạo cảm giác thoải mái khi chơi lâu',
+
+		])">
+	
+<img src="image/quan-ao/Yn TRL 2771- Peach Fuzz.jpg">
+<h4>Yonex TRL 2771- Peach Fuzz</h4>
+<p>130.000đ</p>
+	<button class="btn btn-success"
+onclick="addToCart(
+'Yonex TRL 2771- Peach Fuzz',
+130000,
+'image/quan-ao/Yn TRL 2771- Peach Fuzz.jpg'
+)">
+🛒 Thêm vào giỏ
+</button>
+
+</div>
+</div>
+	  
+	  <!-- SP 6 -->
+	  <div class="col-sm-4 product-item">
+<div class="product" onclick="showDetail('Lining 385',160000,'image/quan-ao/Ln 385.jpg',[
+							   'Giới thiệu: Mẫu áo đơn giản, phù hợp người chơi phong trào.',
+'Công dụng: Nhẹ, thoải mái, dùng tốt khi tập luyện hằng ngày.',
+
+		])">
+	
+<img src="image/quan-ao/Ln 385.jpg">
+<h4>Lining 385</h4>
+<p>160.000đ</p>
+	<button class="btn btn-success"
+onclick="addToCart(
+'Lining 385',
+160000,
+'image/quan-ao/Ln 385.jpgv'
+)">
+🛒 Thêm vào giỏ
+</button>
+
+</div>
+</div>
+	  
+	  <!-- SP 7 -->
+	  <div class="col-sm-4 product-item">
+<div class="product" onclick="showDetail('Lining 22098',240000,'image/quan-ao/Ln 22098.jpg',[
+							   'Giới thiệu: Thiết kế năng động, màu sắc nổi bật.',
+'Công dụng: Thấm hút mồ hôi tốt, hỗ trợ di chuyển linh hoạt.',
+
+		])">
+	
+<img src="image/quan-ao/Ln 22098.jpg">
+<h4>Lining 22098</h4>
+<p>240.000đ</p>
+	<button class="btn btn-success"
+onclick="addToCart(
+'Lining 22098',
+240000,
+'image/quan-ao/Ln 22098.jpg'
+)">
+🛒 Thêm vào giỏ
+</button>
+
+</div>
+</div>
+	  
+	  <!-- SP 8 -->
+	  <div class="col-sm-4 product-item">
+<div class="product" onclick="showDetail('Lining APLR126-3',440000,'image/quan-ao/Ln APLR126-3.jpg',[
+							   'Giới thiệu: Thiết kế thời trang, phù hợp cả thi đấu và mặc thường.',
+'Công dụng: Nhanh khô, hạn chế mùi, giữ cơ thể luôn khô ráo',
+
+		])">
+	
+<img src="image/quan-ao/Ln APLR126-3.jpg">
+<h4>Lining APLR126-3</h4>
+<p>440.000đ</p>
+	<button class="btn btn-success"
+onclick="addToCart(
+'Lining APLR126-3',
+440000,
+'image/quan-ao/Ln APLR126-3.jpg'
+)">
+🛒 Thêm vào giỏ
+</button>
+
+</div>
+</div>
+	  
+	  <!-- SP 9 -->
+	  <div class="col-sm-4 product-item">
+<div class="product" onclick="showDetail('Lining P-ATSUB12-1',250000,'image/quan-ao/Ln P-ATSUB12-1.jpg',[
+							   'Giới thiệu: Áo thể thao cao cấp, thiết kế hiện đại, chất liệu thoáng khí.',
+'Công dụng: Hút ẩm nhanh, giảm nóng, tăng hiệu suất thi đấu.',
+
+		])">
+	
+<img src="image/quan-ao/Ln P-ATSUB12-1.jpg">
+<h4>Lining P-ATSUB12-1</h4>
+<p>250.000đ</p>
+	<button class="btn btn-success"
+onclick="addToCart(
+'Lining P-ATSUB12-1',
+250000,
+'image/quan-ao/Ln P-ATSUB12-1.jpg'
+)">
+🛒 Thêm vào giỏ
+</button>
+
+</div>
+</div>
+	  
+	  <!-- SP 10 -->
+	  <div class="col-sm-4 product-item">
+<div class="product" onclick="showDetail('Lining VM1046',340000,'image/quan-ao/Ln VM1046.jpg',[
+							   'Giới thiệu: Form chuẩn thể thao, chất vải co giãn tốt.',
+'Công dụng: Không gây bí, tăng sự thoải mái khi thi đấu.',
+
+		])">
+	
+<img src="image/quan-ao/Ln VM1046.jpg">
+<h4> Lining VM1046</h4>
+<p>340.000đ</p>
+	<button class="btn btn-success"
+onclick="addToCart(
+' Lining VM1046',
+340000,
+'image/quan-ao/Ln VM1046.jpg'
+)">
+🛒 Thêm vào giỏ
+</button>
+
+</div>
+</div>
+	  	  <!-- SP 11 -->
+	  <div class="col-sm-4 product-item">
+<div class="product" onclick="showDetail('Victor 281',520000,'image/quan-ao/VT 281.jpg',[
+							   'Giới thiệu: Mẫu áo thể thao hiện đại.',
+'Công dụng: Thoáng khí, giữ cơ thể khô ráo.',
+
+		])">
+	
+<img src="image/quan-ao/VT 281.jpg">
+<h4>Victor 281</h4>
+<p>520.000đ</p>
+	<button class="btn btn-success"
+onclick="addToCart(
+' Victor 281',
+520000,
+'image/quan-ao/VT 281.jpg'
+)">
+🛒 Thêm vào giỏ
+</button>
+
+</div>
+</div>
+	  <!-- SP 12 -->
+	  <div class="col-sm-4 product-item">
+<div class="product" onclick="showDetail('Victor 6077',340000,'image/quan-ao/Vt 6077.jpg',[
+							   'Giới thiệu: Mẫu áo thể thao hiện đại.',
+'Công dụng: Thoáng khí, giữ cơ thể khô ráo.',
+
+
+
+		])">
+	
+<img src="image/quan-ao/Vt 6077.jpg">
+<h4> Victor 6077</h4>
+<p>340.000đ</p>
+	<button class="btn btn-success"
+onclick="addToCart(
+'Victor 6077',
+340000,
+'image/quan-ao/Vt 6077.jpg'
+)">
+🛒 Thêm vào giỏ
+</button>
+
+</div>
+</div>
+	  <!-- SP 13 -->
+	  <div class="col-sm-4 product-item">
+<div class="product" onclick="showDetail('Victor A363',650000,'image/quan-ao/Vt A363.jpg',[
+							   'Giới thiệu: Form đẹp, chất vải cao cấp.',
+'Công dụng: Tạo cảm giác thoải mái khi thi đấu.',
+
+
+		])">
+	
+<img src="image/quan-ao/Vt A363.jpg">
+<h4> Victor A363</h4>
+<p>650.000đ</p>
+	<button class="btn btn-success"
+onclick="addToCart(
+'Victor A363',
+650000,
+'image/quan-ao/Vt A363.jpg'
+)">
+🛒 Thêm vào giỏ
+</button>
+
+</div>
+</div>
+	  <!-- SP 14 -->
+	  <div class="col-sm-4 product-item">
+<div class="product" onclick="showDetail('Victor T-41001',460000,'image/quan-ao/Vt T-41001 J.jpg',[
+							   'Giới thiệu: Thiết kế chuyên nghiệp, chuẩn thi đấu.',
+'Công dụng: Co giãn tốt, hỗ trợ di chuyển nhanh.',
+
+
+
+		])">
+	
+<img src="image/quan-ao/Vt T-41001 J.jpg">
+<h4> Victor T-41001</h4>
+<p>460.000đ</p>
+	<button class="btn btn-success"
+onclick="addToCart(
+'Victor T-41001',
+460000,
+'image/quan-ao/Vt T-41001 J.jpg'
+)">
+🛒 Thêm vào giỏ
+</button>
+
+</div>
+</div>
+	  <!-- SP 15 -->
+	  <div class="col-sm-4 product-item">
+<div class="product" onclick="showDetail('Victor VM1024',340000,'image/quan-ao/VT VM1024.jpg',[
+							   'Giới thiệu: Mẫu áo mới, phong cách thể thao.',
+'Công dụng: Nhẹ, bền, phù hợp luyện tập và thi đấu',
+
+
+		])">
+	
+<img src="image/quan-ao/VT VM1024.jpg">
+<h4> Victor VM1024</h4>
+<p>340.000đ</p>
+	<button class="btn btn-success"
+onclick="addToCart(
+' Victor VM1024',
+340000,
+'image/quan-ao/VT VM1024.jpg'
+)">
+🛒 Thêm vào giỏ
+</button>
+
+</div>
+</div>
+
+
+  </div>
+</div>
+	<!-- MODAL -->
+<div id="myModal" class="modal fade">
+  <div class="modal-dialog">
+    <div class="modal-content">
+
+      <div class="modal-header">
+        <h4 id="name"></h4>
+      </div>
+
+      <div class="modal-body ">
+        <img id="img" style="width:100%; height:250px; object-fit:cover"><br><br>
+        <h3 id="price"></h3>
+        <ul id="info"></ul>
+      </div>
+
+      <div class="modal-footer">
+
+  	
+
+
+  <button class="btn btn-default" data-dismiss="modal">Đóng</button>
+
+</div>
+
+    </div>
+  </div>
+</div>
+	
+	<footer class="footer">
+  <div class="container">
+    <div class="row">
+      
+      <div class="col-sm-4">
+        <h4>MQA Sport</h4>
+        <p>Chuyên cung cấp dụng cụ cầu lông chính hãng, giá tốt.</p>
+      </div>
+
+      <div class="col-sm-4">
+        <h4>Liên hệ</h4>
+        <p>📍 Địa chỉ: TP.HCM</p>
+        <p>📞 0123 456 789</p>
+        <p>📧 mqa@gmail.com</p>
+      </div>
+
+      <div class="col-sm-4">
+        <h4>Theo dõi</h4>
+        <p>Facebook</p>
+        <p>Zalo</p>
+        <p>Instagram</p>
+      </div>
+
+    </div>
+
+    <hr>
+
+    <p class="text-center">© 2026 MQA Sport - All rights reserved</p>
+  </div>
+</footer>
+<!-- Đăng nhập đăng xuất -->
+	
+	<script>
+let user = localStorage.getItem("loginUser");
+
+if(user){
+  document.getElementById("user-area").innerHTML =
+    "Xin chào " + user + " | <a href='#' onclick='logout()'>Đăng xuất</a>";
+}
+
+function logout(){
+  localStorage.removeItem("loginUser");
+  location.reload();
+}
+</script>
+	<!-- đăng ký đăng nhập -->
+	<script>
+		window.onload = function(){
+let user = localStorage.getItem("loginUser");
+
+if(user){
+  document.getElementById("user-area").innerHTML =
+    "👋 Xin chào, <b>" + user + "</b> | <a href='#' onclick='logout()'>Đăng xuất</a>";
+} else {
+  document.getElementById("user-area").innerHTML =
+    '<a href="dangnhap.html">Đăng nhập</a> | <a href="dangky.html">Đăng ký</a>';
+}
+
+function logout(){
+  localStorage.removeItem("loginUser");
+  location.reload();
+}}
+</script>
+	
+</body>
+</html>
